@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{# Formulario de creacion; muestra los errores de cada campo. #}
+
+{% block content %}
+<div class="mb-4">
+    <h1 style="text-align: center;">Creación de producto</h1>
+</div>
+
+{% for msg in get_flashed_messages() %}
+    <p class="text-danger" style="text-align: center;">{{ msg }}</p>
+{% endfor %}
+
+<form method="post" class="form-login" novalidate>
+    {{ form.hidden_tag() }}
+
+    <div>
+        {{ form.nombre(placeholder="Ingrese el nombre del producto") }}
+        {% for error in form.nombre.errors %}
+            <small class="text-danger">{{ error }}</small>
+        {% endfor %}
+    </div>
+
+    <div>
+        {{ form.marca(placeholder="Ingrese la marca del producto") }}
+        {% for error in form.marca.errors %}
+            <small class="text-danger">{{ error }}</small>
+        {% endfor %}
+    </div>
+
+    <div>
+        {{ form.diseno(placeholder="Ingrese las caracteristicas del diseño") }}
+        {% for error in form.diseno.errors %}
+            <small class="text-danger">{{ error }}</small>
+        {% endfor %}
+    </div>
+
+    <div>
+        {{ form.material(placeholder="Ingrese los materiales del producto") }}
+        {% for error in form.material.errors %}
+            <small class="text-danger">{{ error }}</small>
+        {% endfor %}
+    </div>
+
+    <div>
+        {{ form.descripcion(placeholder="Ingrese la descripcion del producto") }}
+        {% for error in form.descripcion.errors %}
+            <small class="text-danger">{{ error }}</small>
+        {% endfor %}
+    </div>
+
+    <div>
+        {{ form.precio(placeholder="Ingrese el precio del producto") }}
+        {% for error in form.precio.errors %}
+            <small class="text-danger">{{ error }}</small>
+        {% endfor %}
+    </div>
+
+    <div>
+        {{ form.stock(placeholder="Ingrese la cantidad disponible del producto") }}
+        {% for error in form.stock.errors %}
+            <small class="text-danger">{{ error }}</small>
+        {% endfor %}
+    </div>
+
+    <div>
+        {{ form.estado(placeholder="Seleccione el valor de estado a presentar") }}
+        {% for error in form.estado.errors %}
+            <small class="text-danger">{{ error }}</small>
+        {% endfor %}
+    </div>
+
+    {{ form.enviar(class="theme-login") }}
+</form>
+{% endblock %}

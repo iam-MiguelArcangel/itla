@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{# Tabla con todos los productos. #}
+
+{% block content %}
+<div class="mb-4">
+  <h1 class="m-0">Leer catálogo</h1>
+  <small class="text-muted">Orden de clasificación por ID, estado y campos del modelo</small>
+</div>
+
+<div class="table-responsive">
+  <table class="table table-sm align-middle">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Marca / Diseño / Material</th>
+        <th>Descripción</th>
+        <th>Precio</th>
+        <th>Stock</th>
+        <th>Clasificación visual</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for p in productos %}
+        <tr>
+          <td>#{{ p.id }}</td>
+          <td>{{ p.nombre }}</td>
+          <td>{{ p.marca }} · {{ p.diseño }} · {{ p.material }}</td>
+          <td>{{ p.descripcion or "Sin descripción." }}</td>
+          <td>
+            {% if p.precio is not none %}
+              ${{ "%.2f"|format(p.precio) }}
+            {% else %}
+              Consultar
+            {% endif %}
+          </td>
+          <td>{{ p.stock }}</td>
+          <td>
+            {% if p.estado == "oculto" %}
+              Oculto
+            {% elif p.stock > 0 %}
+              Disponible
+            {% else %}
+              Agotado
+            {% endif %}
+          </td>
+        </tr>
+      {% else %}
+        <tr>
+          <td colspan="7">Aún no hay productos registrados.</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

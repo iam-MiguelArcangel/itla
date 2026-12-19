@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{# Selector de producto (GET) y formulario de edicion (POST). #}
+
+{% block content %}
+<div class="mb-4" >
+  <h1 style="text-align: center;">Actualizar producto</h1>
+</div>
+
+<form method="get" action="{{ url_for('main.update') }}">
+  <select name="producto_id" onchange="this.form.submit()">
+    {% for p in productos %}
+      <option value="{{ p.id }}" {% if p.id == producto.id %}selected{% endif %}>
+        {{ p.nombre }}
+      </option>
+    {% endfor %}
+  </select>
+</form>
+
+<p><strong>Actual:</strong> {{ producto.nombre }} | {{ producto.marca }} | ${{ producto.precio }} | Stock: {{ producto.stock }} | {{ producto.estado }}</p>
+
+<form method="POST">
+  <div class="mb-4">
+    {{ form.hidden_tag() }}
+    {{ form.nombre(placeholder="Nombre") }}
+    {{ form.marca(placeholder="Marca") }}
+    {{ form.diseno(placeholder="Diseño") }}
+    {{ form.material(placeholder="Material") }}
+    {{ form.descripcion(placeholder="Descripción") }}
+    {{ form.precio(placeholder="Precio") }}
+    {{ form.stock(placeholder="Stock") }}
+    {{ form.estado() }}
+  </div>
+  <button type="submit">Actualizar Producto</button>
+</form>
+{% endblock %}

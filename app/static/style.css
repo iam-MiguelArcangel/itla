@@ -1,0 +1,191 @@
+/* Estilos propios del proyecto; Bootstrap se carga por CDN. */
+
+body {
+  background-color: #f4f6f8 !important;
+  color: #212529;
+}
+
+.navbar-brand {
+  font-weight: 600;
+  color: #f4f6f8;
+}
+
+.producto-card {
+  position: relative;
+  padding-bottom: 38px;
+  background-color: #ffffff7a;
+  color: #212529;
+  border: 3px solid #dee2e6ce;
+  border-radius: 12px;
+}
+
+.producto-meta {
+  color: #6c757d;
+}
+
+.producto-footer {
+  border-top: 1px solid #e9ecef;
+}
+
+.producto-precio {
+  color: #198754;
+  font-weight: 600;
+}
+
+.panel-limpio {
+  background-color: #ffffff;
+  border: 1px solid #dee2e6;
+  border-radius: 10px;
+}
+
+.stock-st {
+  position: absolute;
+  bottom: -6px;
+  right: 11px;
+  display: inline-block;
+  background-color: #d1e7dd;
+  color: #0f5132;
+  border: 1px solid #a3cfbb;
+  border-radius: 999px;
+  padding: 3px 9px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.stock-sta {
+  position: absolute;
+  bottom: -6px ;
+  right: 11px;
+  display: inline-block;
+  background-color: #e7d1d1;
+  color: #510f0f;
+  border: 1px solid #cfa3a3;
+  border-radius: 999px;
+  padding: 3px 7px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.theme-info {
+  background-color: rgba(13, 110, 253, 0.16);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 10px;
+  padding: 6px 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  align-items:flex-end;
+}
+
+.theme-info:hover {
+  background-color: rgba(13, 110, 253, 0.28);
+  color: #7dd3fc;
+}
+
+.theme-create {
+  background-color: rgba(53, 253, 13, 0.16);
+  color: #38f848;
+  border: 1px solid rgba(53, 253, 13, 0.25);
+  border-radius: 10px;
+  padding: 6px 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  align-items:flex-end;
+}
+
+.theme-create:hover {
+  background-color: rgba(53, 253, 13, 0.28);
+  color: #7dfc88;
+}
+
+.nav-buttons {
+  display: flex;
+  gap: 7px;
+  margin-bottom: 11px;
+}
+
+.theme-read {
+  background-color: rgba(253, 157, 13, 0.16);
+  color: #f8ab38;
+  border: 1px solid rgba(253, 157, 13, 0.25);
+  border-radius: 10px;
+  padding: 4px 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  align-items:flex-end;
+}
+
+.theme-read:hover {
+  background-color: rgba(253, 157, 13, 0.28);
+  color: #fcc97d;
+}
+
+.theme-update {
+  background-color: rgba(13, 110, 253, 0.16);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 10px;
+  padding: 6px 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  align-items:flex-end;
+}
+
+.theme-update:hover {
+  background-color: rgba(13, 110, 253, 0.28);
+  color: #7dd3fc;
+}
+
+.theme-delete {
+  background-color: rgba(253, 13, 13, 0.16);
+  color: #f83838;
+  border: 1px solid rgba(248, 56, 56, 0.25);
+  border-radius: 10px;
+  padding: 6px 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  align-items:flex-end;
+}
+
+.theme-delete:hover {
+  background-color: rgba(253, 13, 13, 0.28);
+  color: #fc7d7d;
+}
+
+.form-login {
+  width: 100%;
+  max-width: 360px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.form-login input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.theme-login {
+  background-color: rgba(97, 13, 253, 0.16);
+  color: #8238f8;
+  border: 1px solid rgba(97, 13, 253, 0.25);
+  border-radius: 10px;
+  padding: 4px 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  align-items:flex-end;
+}
+
+.theme-login:hover {
+  background-color: rgba(97, 13, 253, 0.28);
+  color: #b87dfc;
+}

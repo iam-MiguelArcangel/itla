@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{# El select se llena con los nombres desde la ruta delete. #}
+
+{% block content %}
+<div class="mb-4">
+    <h1 style="text-align: center;">Eliminación de producto</h1>
+</div>
+
+{% for msg in get_flashed_messages() %}
+    <p class="text-danger" style="text-align: center;">{{ msg }}</p>
+{% endfor %}
+
+<form method="post" class="form-login" novalidate>
+    {{ form.hidden_tag() }}
+
+    <div>
+        {{ form.eliminar(placeholder="Ingrese el nombre del producto") }}
+        {% for error in form.eliminar.errors %}
+            <small class="text-danger">{{ error }}</small>
+        {% endfor %}
+    </div>
+
+    {{ form.enviar(class="theme-login") }}
+</form>
+{% endblock %}

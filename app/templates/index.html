@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{# Catalogo publico; admin.html hereda de esta plantilla. #}
+
+{% block title %}Gestor Omega{% endblock %}
+
+{% block content %}
+  <div class="mb-4">
+    <h1>Catálogo de Productos</h1>
+    <p class="producto-meta">Productos disponibles y sus datos principales.</p>
+    {% block content_admin %}{% endblock %}
+  </div>
+
+  <div class="row g-3">
+    {% for p in productos %}
+      <div class="col-md-4">
+        <div class="card producto-card p-3 h-100">
+          {% if p.stock > 0 %}
+            <p class="stock-st">• Disponible</p>
+          {% else %}
+            <p class="stock-sta">• Agotado</p>
+          {% endif %}
+          <h3>{{ p.nombre }}</h3>
+          <p class="producto-meta">{{ p.marca }} · {{ p.diseño }} · {{ p.material }}</p>
+          <p>{{ p.descripcion or "Sin descripción." }}</p>
+
+          <div class="producto-footer pt-2">
+            <span class="producto-precio">
+              {% if p.precio is not none %}
+                ${{ "%.2f"|format(p.precio) }}
+              {% else %}
+                Consultar
+              {% endif %}
+            </span>
+            <span>· Stock: {{ p.stock }}</span>
+          </div>
+        </div>
+      </div>
+    {% else %}
+      <p>Aún no hay productos registrados.</p>
+    {% endfor %}
+  </div>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "index.html" %}
+{# Panel de administracion: botones para las cuatro operaciones. #}
+
+{% block content_admin %}
+<div class="d-flex justify-content-between align-items-center gap-2">
+  <form action="{{ url_for('main.create') }}" method="get" class="m-0">
+    <button type="submit" class="theme-create">Crear</button>
+  </form>
+
+  <div class="nav-buttons d-flex align-items-center gap-2">
+    <form action="{{ url_for('main.read') }}" method="get" class="m-0">
+      <button type="submit" class="theme-read">Leer</button>
+    </form>
+
+    <form action="{{ url_for('main.update') }}" method="get" class="m-0">
+      <button type="submit" class="theme-update">Actualizar</button>
+    </form>
+
+    <form action="{{ url_for('main.delete') }}" method="get" class="m-0">
+      <button type="submit" class="theme-delete">Eliminar</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

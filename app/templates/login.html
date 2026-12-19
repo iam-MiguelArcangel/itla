@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{# Inicio de sesion. #}
+
+{% block content %}
+<div class="mb-4">
+    <h1 style="text-align: center;">Iniciar Sesión</h1>
+</div>
+
+{% for msg in get_flashed_messages() %}
+    <p class="text-danger" style="text-align: center;">{{ msg }}</p>
+{% endfor %}
+
+<form method="post" class="form-login" novalidate>
+    {{ form.hidden_tag() }}
+
+    <div>
+        {{ form.correo(placeholder="Ingrese su correo electrónico") }}
+        {% for error in form.correo.errors %}
+            <small class="text-danger">{{ error }}</small>
+        {% endfor %}
+    </div>
+
+    <div>
+        {{ form.contraseña(placeholder="Ingrese su contraseña") }}
+        {% for error in form.contraseña.errors %}
+            <small class="text-danger">{{ error }}</small>
+        {% endfor %}
+    </div>
+
+    {{ form.enviar(class="theme-login") }}
+</form>
+{% endblock %}
